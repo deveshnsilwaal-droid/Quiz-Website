@@ -1,0 +1,111 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            border: 2px solid #00bfff;
+            border-radius: 25px;
+            background: #1a1a1a;
+            width: 400px;
+        }
+
+        #score {
+            font-size: 40px;
+            color: #00bfff;
+            margin: 20px 0;
+        }
+
+        #grade {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 200px;
+            border: none;
+            border-radius: 10px;
+            background: #00bfff;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quiz Result</h1>
+
+    <div id="score">0%</div>
+    <div id="grade"></div>
+
+    <button onclick="restart()">Back to Home</button>
+
+</div>
+
+<script>
+    const score = localStorage.getItem("score");
+    const total = localStorage.getItem("total");
+
+    const percent = Math.round((score / total) * 100);
+
+    const scoreEl = document.getElementById("score");
+    const gradeEl = document.getElementById("grade");
+
+      let i = 0;
+    const interval = setInterval(() => {
+        scoreEl.innerText = i + "%";
+        i++;
+
+        if (i > percent) {
+            clearInterval(interval);
+
+            let grade = "";
+
+            if (percent >= 80) grade = "A 🏆";
+            else if (percent >= 60) grade = "B 👍";
+            else if (percent >= 40) grade = "C 🙂";
+            else grade = "D ❌";
+
+            gradeEl.innerText = "Grade: " + grade;
+        }
+
+    }, 20);
+
+  
+    function restart() {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
